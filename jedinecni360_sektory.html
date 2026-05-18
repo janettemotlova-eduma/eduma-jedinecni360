@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jedineční 360 — Zapojte sa</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #C8102E;
+  --red-hover: #a50d25;
+  --dark: #1e1e1e;
+  --mid: #3D3D3D;
+  --gray: #6b6b6b;
+  --silver: #c8c8c8;
+  --light: #f4f4f4;
+  --white: #ffffff;
+  --radius: 4px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--dark);
+  background: var(--white);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  background: var(--dark);
+  z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px;
+  height: 56px;
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  color: var(--white); font-size: 1rem; font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.nav-logo span { color: var(--red); }
+.nav-links { display: flex; gap: 8px; }
+.nav-links a {
+  color: var(--silver); font-size: 0.78rem;
+  text-decoration: none; padding: 6px 12px;
+  border-radius: var(--radius);
+  transition: background 0.2s, color 0.2s;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.nav-links a:hover { background: rgba(255,255,255,0.08); color: var(--white); }
+
+/* ── HERO ── */
+.hero {
+  margin-top: 56px;
+  background: var(--dark);
+  min-height: 92vh;
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  padding: 80px 0;
+}
+.hero-bg-text {
+  position: absolute;
+  font-family: 'Playfair Display', serif;
+  font-size: 28vw; font-weight: 900;
+  color: rgba(255,255,255,0.025);
+  right: -4vw; bottom: -6vw;
+  line-height: 1; pointer-events: none;
+  user-select: none; white-space: nowrap;
+}
+.hero-blob {
+  position: absolute;
+  width: 520px; height: 520px;
+  background: radial-gradient(circle, rgba(200,16,46,0.18) 0%, transparent 70%);
+  top: -120px; left: -120px;
+  border-radius: 50%;
+}
+.hero-dots {
+  position: absolute;
+  top: 60px; left: 60px;
+  display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px;
+}
+.hero-dots span {
+  width: 4px; height: 4px; border-radius: 50%;
+  background: rgba(200,16,46,0.4);
+  display: block;
+}
+.hero-inner {
+  position: relative; z-index: 2;
+  max-width: 1200px; margin: 0 auto; padding: 0 60px;
+  display: grid; grid-template-columns: 1fr 380px; gap: 80px; align-items: center;
+}
+.hero-tag {
+  display: inline-block;
+  background: var(--red); color: var(--white);
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  font-weight: 700; padding: 5px 14px; margin-bottom: 24px;
+  border-radius: 2px;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.4rem, 4.5vw, 4rem);
+  font-weight: 900; color: var(--white);
+  line-height: 1.08; margin-bottom: 24px;
+}
+.hero-title em { color: var(--red); font-style: normal; }
+.hero-lead {
+  font-size: 1.1rem; color: rgba(255,255,255,0.72);
+  line-height: 1.75; max-width: 560px; margin-bottom: 36px;
+}
+.hero-cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--red); color: var(--white);
+  padding: 14px 28px; font-size: 0.9rem; font-weight: 700;
+  text-decoration: none; border-radius: var(--radius);
+  transition: background 0.2s, transform 0.15s;
+  display: inline-block;
+}
+.btn-primary:hover { background: var(--red-hover); transform: translateY(-1px); }
+.btn-ghost {
+  background: transparent; color: rgba(255,255,255,0.75);
+  padding: 14px 28px; font-size: 0.9rem; font-weight: 500;
+  text-decoration: none; border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: border-color 0.2s, color 0.2s;
+  display: inline-block;
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,0.5); color: var(--white); }
+.hero-stats {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 32px; border-radius: var(--radius);
+}
+.hero-stats-title {
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--red); font-weight: 700; margin-bottom: 20px;
+}
+.stat-row {
+  display: flex; align-items: baseline; gap: 12px;
+  padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.stat-row:last-child { border-bottom: none; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 900; color: var(--red);
+  line-height: 1; flex-shrink: 0; min-width: 70px;
+}
+.stat-desc { font-size: 0.82rem; color: rgba(255,255,255,0.6); line-height: 1.4; }
+
+/* ── SECTION GENERIC ── */
+.section { padding: 96px 0; }
+.section-alt { background: var(--light); }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 60px; }
+
+.section-eyebrow {
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--red); font-weight: 700; margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700;
+  line-height: 1.15; margin-bottom: 16px;
+}
+.section-lead {
+  font-size: 1.05rem; color: var(--gray);
+  max-width: 680px; line-height: 1.75; margin-bottom: 48px;
+}
+
+/* ── MOTIVATION STRIP ── */
+.motiv-strip {
+  background: var(--red);
+  padding: 64px 0;
+  text-align: center;
+}
+.motiv-strip h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3.5vw, 3rem); font-weight: 900;
+  color: var(--white); margin-bottom: 16px; line-height: 1.15;
+}
+.motiv-strip p {
+  color: rgba(255,255,255,0.82); font-size: 1.1rem;
+  max-width: 640px; margin: 0 auto 36px; line-height: 1.7;
+}
+.motiv-pillars {
+  display: flex; justify-content: center; gap: 48px;
+  flex-wrap: wrap; margin-top: 40px;
+}
+.motiv-pillar {
+  color: var(--white); text-align: center; max-width: 180px;
+}
+.motiv-pillar-icon { font-size: 2rem; margin-bottom: 10px; }
+.motiv-pillar-text { font-size: 0.88rem; line-height: 1.5; opacity: 0.85; font-weight: 500; }
+
+/* ── SECTOR NAV ── */
+.sector-nav {
+  background: var(--dark);
+  padding: 0;
+  display: flex; overflow-x: auto;
+  position: sticky; top: 56px; z-index: 80;
+}
+.sector-tab {
+  flex: 1; min-width: 180px;
+  padding: 18px 24px;
+  color: var(--silver); font-size: 0.85rem; font-weight: 700;
+  text-align: center; cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  text-decoration: none; display: block;
+  white-space: nowrap; letter-spacing: 0.3px;
+}
+.sector-tab:hover { color: var(--white); background: rgba(255,255,255,0.05); }
+.sector-tab.active { border-bottom-color: var(--red); color: var(--white); }
+.sector-tab .tab-icon { display: block; font-size: 1.2rem; margin-bottom: 4px; }
+
+/* ── SECTOR SECTION ── */
+.sector-section {
+  padding: 96px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+}
+.sector-section:nth-child(even) { background: var(--light); }
+
+.sector-header {
+  display: grid; grid-template-columns: 1fr 400px; gap: 80px;
+  align-items: start; margin-bottom: 64px;
+}
+.sector-badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--dark); color: var(--white);
+  padding: 8px 18px; border-radius: 2px;
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  font-weight: 700; margin-bottom: 20px;
+}
+.sector-badge-icon { font-size: 1.2rem; }
+.sector-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 900;
+  line-height: 1.1; margin-bottom: 20px;
+}
+.sector-title strong { color: var(--red); font-style: normal; }
+.sector-desc {
+  font-size: 1rem; color: var(--mid); line-height: 1.75;
+  margin-bottom: 28px;
+}
+.sector-barriers {
+  margin-top: 24px;
+}
+.barriers-label {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  font-weight: 700; color: var(--gray); margin-bottom: 10px;
+}
+.barrier-tag {
+  display: inline-block; background: rgba(200,16,46,0.08);
+  color: var(--red); font-size: 0.78rem; font-weight: 600;
+  padding: 4px 10px; border-radius: 2px; margin: 3px 3px 3px 0;
+}
+.sector-quote {
+  background: var(--dark); color: var(--white);
+  padding: 32px; border-radius: var(--radius);
+  position: relative; overflow: hidden;
+}
+.sector-quote::before {
+  content: '"';
+  position: absolute; top: -10px; left: 16px;
+  font-family: 'Playfair Display', serif;
+  font-size: 8rem; color: var(--red); opacity: 0.3;
+  line-height: 1;
+}
+.sector-quote-text {
+  font-style: italic; font-size: 1rem;
+  line-height: 1.7; color: rgba(255,255,255,0.85);
+  position: relative; z-index: 1;
+}
+.sector-quote-author {
+  display: block; margin-top: 14px;
+  font-size: 0.78rem; font-weight: 700;
+  color: var(--red); font-style: normal;
+  position: relative; z-index: 1;
+}
+
+/* ── BENEFITS + STEPS ── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+
+.col-title {
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  font-weight: 700; color: var(--red); margin-bottom: 20px;
+}
+.benefit-list { list-style: none; }
+.benefit-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 16px 0; border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.benefit-item:last-child { border-bottom: none; }
+.benefit-dot {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(200,16,46,0.1); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--red); font-weight: 900; font-size: 0.8rem;
+}
+.benefit-text strong {
+  display: block; font-size: 0.95rem; margin-bottom: 4px; color: var(--dark);
+}
+.benefit-text span { font-size: 0.85rem; color: var(--gray); line-height: 1.5; }
+
+.steps-list { list-style: none; }
+.step-item {
+  display: flex; gap: 20px; align-items: flex-start;
+  padding: 20px 0; border-bottom: 1px solid rgba(0,0,0,0.06);
+  position: relative;
+}
+.step-item:last-child { border-bottom: none; }
+.step-num {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--red); color: var(--white);
+  font-weight: 900; font-size: 0.9rem;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.step-text strong { display: block; font-size: 0.95rem; margin-bottom: 4px; }
+.step-text span { font-size: 0.85rem; color: var(--gray); line-height: 1.5; }
+
+/* ── CTA CARD ── */
+.cta-card {
+  background: var(--dark);
+  padding: 48px;
+  border-radius: var(--radius);
+  display: grid; grid-template-columns: 1fr auto;
+  gap: 40px; align-items: center;
+  margin-top: 56px;
+}
+.cta-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem; font-weight: 700; color: var(--white);
+  margin-bottom: 10px; line-height: 1.2;
+}
+.cta-card-desc { font-size: 0.92rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+.cta-card-actions { display: flex; flex-direction: column; gap: 10px; min-width: 200px; }
+.btn-red {
+  background: var(--red); color: var(--white);
+  padding: 14px 24px; font-size: 0.88rem; font-weight: 700;
+  text-decoration: none; border-radius: var(--radius);
+  text-align: center; transition: background 0.2s;
+  display: block;
+}
+.btn-red:hover { background: var(--red-hover); }
+.btn-outline {
+  background: transparent; color: rgba(255,255,255,0.7);
+  padding: 13px 24px; font-size: 0.88rem; font-weight: 500;
+  text-decoration: none; border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,0.2);
+  text-align: center; transition: all 0.2s;
+  display: block;
+}
+.btn-outline:hover { border-color: rgba(255,255,255,0.5); color: var(--white); }
+
+/* ── FOOTER ── */
+footer {
+  background: #111;
+  padding: 48px 60px 32px;
+  color: var(--silver);
+}
+.footer-top {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 48px; margin-bottom: 40px;
+}
+.footer-brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; color: var(--white); font-weight: 700;
+  margin-bottom: 8px;
+}
+.footer-brand-name span { color: var(--red); }
+.footer-col-title {
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--red); font-weight: 700; margin-bottom: 14px;
+}
+.footer-col p, .footer-col a {
+  font-size: 0.85rem; color: rgba(255,255,255,0.5);
+  line-height: 1.8; text-decoration: none; display: block;
+}
+.footer-col a:hover { color: var(--white); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-eu {
+  font-size: 0.78rem; color: rgba(255,255,255,0.35);
+}
+.footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.35); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero-inner { grid-template-columns: 1fr; gap: 40px; padding: 0 24px; }
+  .hero-stats { display: none; }
+  .container { padding: 0 24px; }
+  .sector-header { grid-template-columns: 1fr; gap: 32px; }
+  .two-col { grid-template-columns: 1fr; gap: 32px; }
+  .cta-card { grid-template-columns: 1fr; }
+  .cta-card-actions { flex-direction: row; }
+  .footer-top { grid-template-columns: 1fr; gap: 28px; }
+  footer { padding: 40px 24px 24px; }
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate { animation: fadeUp 0.6s ease forwards; }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">Jedineční <span>360</span></div>
+  <div class="nav-links">
+    <a href="#biznis">💼 Biznis sektor</a>
+    <a href="#verejny">🏛️ Verejný sektor</a>
+    <a href="#vs">🎓 Vysoké školy</a>
+    <a href="#kultura">🎭 Kultúrny sektor</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-blob"></div>
+  <div class="hero-dots">
+    <script>document.currentScript.insertAdjacentHTML('afterend', Array(96).fill('<span></span>').join(''));</script>
+  </div>
+  <div class="hero-bg-text">360</div>
+  <div class="hero-inner">
+    <div>
+      <span class="hero-tag">Sociálna inovácia · EDUMA, n.o.</span>
+      <h1 class="hero-title">Každá skúsenosť<br>so <em>znevýhodnením</em><br>má hodnotu.</h1>
+      <p class="hero-lead">
+        Jedineční 360 je nástroj, ktorý mení skúsenosti ľudí so znevýhodnením na konkrétne poznanie. Pomáha firmám, inštitúciám, školám aj kultúrnym organizáciám budovať prostredie, v ktorom sa cíti dobre každý.
+      </p>
+      <div class="hero-cta-row">
+        <a href="#biznis" class="btn-primary">Zistite, ako sa zapojiť →</a>
+        <a href="#co-je" class="btn-ghost">Čo je Jedineční 360?</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <p class="hero-stats-title">Projekt v číslach</p>
+      <div class="stat-row">
+        <span class="stat-num">1 650+</span>
+        <span class="stat-desc">mystery testingov v 4 sektoroch a 8 krajoch SR</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-num">144</span>
+        <span class="stat-desc">vyškolených účastníkov — shopperi a pozorovatelia</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-num">8</span>
+        <span class="stat-desc">regionálnych analýz naprieč celým Slovenskom</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-num">2028</span>
+        <span class="stat-desc">rok, kedy môže byť inklúzia normou, nie výnimkou</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ČO JE J360 ── -->
+<section class="section" id="co-je">
+  <div class="container">
+    <p class="section-eyebrow">Základné informácie</p>
+    <h2 class="section-title">Čo je Jedineční 360?</h2>
+    <p class="section-lead">
+      Sociálna inovácia, ktorá mapuje férovú dostupnosť služieb znevýhodneným skupinám. Nie je to kontrola. Nie je to trest. Je to zrkadlo — a príležitosť stať sa lepšou organizáciou.
+    </p>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--silver);">
+      <div style="background: var(--white); padding: 36px 28px;">
+        <div style="font-size: 2rem; margin-bottom: 14px;">🔍</div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 10px; font-weight: 700;">Mystery testing</h3>
+        <p style="font-size: 0.9rem; color: var(--gray); line-height: 1.7;">Osoba so znevýhodnením ako mystery shopper mapuje službu z vlastnej perspektívy. Spolu s mystery pozorovateľom (VŠ študentom) zaznamenajú, kde cítia bariéry — viditeľné aj neviditeľné.</p>
+      </div>
+      <div style="background: var(--dark); padding: 36px 28px;">
+        <div style="font-size: 2rem; margin-bottom: 14px;">📖</div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 10px; font-weight: 700; color: var(--white);">Živé knižnice</h3>
+        <p style="font-size: 0.9rem; color: rgba(255,255,255,0.6); line-height: 1.7;">Zamestnanci HR a študenti VŠ si môžu "požičať" Živú knihu — človeka so znevýhodnením, ktorý sa podelí o svoje skúsenosti z mystery testingu. Žiadna prednáška nemá takú silu ako autentický ľudský príbeh.</p>
+      </div>
+      <div style="background: var(--red); padding: 36px 28px;">
+        <div style="font-size: 2rem; margin-bottom: 14px;">📊</div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 10px; font-weight: 700; color: var(--white);">Konkrétne odporúčania</h3>
+        <p style="font-size: 0.9rem; color: rgba(255,255,255,0.82); line-height: 1.7;">Každý testing vyústi do anonymizovanej správy s konkrétnymi, realizovateľnými krokmi. Nie všeobecné rady — skutočné riešenia pre vašu prevádzku, úrad, kultúrny priestor alebo verejnú politiku.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MOTIVÁCIA ── -->
+<div class="motiv-strip">
+  <div class="container">
+    <h2>Prečo na tom záleží práve teraz?</h2>
+    <p>Na Slovensku žije viac ako 600 000 ľudí so zdravotným postihnutím. Každý piaty z nás sa v priebehu života stretne so znevýhodnením. Inklúzia nie je filantropický projekt — je to kvalita, férovosť a zdravý biznis.</p>
+    <div class="motiv-pillars">
+      <div class="motiv-pillar">
+        <div class="motiv-pillar-icon">⚖️</div>
+        <div class="motiv-pillar-text">Zákon o prístupnosti 351/2022 + EU Accessibility Act 2025</div>
+      </div>
+      <div class="motiv-pillar">
+        <div class="motiv-pillar-icon">📈</div>
+        <div class="motiv-pillar-text">Inkluzívne firmy majú o 35 % nižšiu fluktuáciu zamestnancov</div>
+      </div>
+      <div class="motiv-pillar">
+        <div class="motiv-pillar-icon">🌍</div>
+        <div class="motiv-pillar-text">ESG a CSR reporty vyžadujú merateľné dôkazy inklúzie</div>
+      </div>
+      <div class="motiv-pillar">
+        <div class="motiv-pillar-icon">🤝</div>
+        <div class="motiv-pillar-text">Dôvera zákazníkov i zamestnancov rastie s kultúrou rešpektu</div>
+      </div>
+      <div class="motiv-pillar">
+        <div class="motiv-pillar-icon">💡</div>
+        <div class="motiv-pillar-text">Diverzita tímu prináša lepšie rozhodnutia a inovácie</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SECTOR NAV ── -->
+<div class="sector-nav" id="sektory">
+  <a href="#biznis" class="sector-tab">
+    <span class="tab-icon">💼</span>Biznis sektor
+  </a>
+  <a href="#verejny" class="sector-tab">
+    <span class="tab-icon">🏛️</span>Verejný sektor
+  </a>
+  <a href="#vs" class="sector-tab">
+    <span class="tab-icon">🎓</span>Vysoké školy
+  </a>
+  <a href="#kultura" class="sector-tab">
+    <span class="tab-icon">🎭</span>Kultúrny sektor
+  </a>
+</div>
+
+<!-- ═══════════════════════ BIZNIS SEKTOR ═══════════════════════ -->
+<section class="sector-section" id="biznis">
+  <div class="container">
+    <div class="sector-header">
+      <div>
+        <div class="sector-badge"><span class="sector-badge-icon">💼</span> Biznis sektor</div>
+        <h2 class="sector-title">Inklúzia nie je záťaž.<br>Je to <strong>konkurenčná výhoda.</strong></h2>
+        <p class="sector-desc">
+          Vaši zákazníci sú rôznorodí. Vaši zamestnanci tiež. Jedineční 360 vám pomôže zistiť, ako skutočne vyzerá zákaznícka skúsenosť z pohľadu niekoho so znevýhodnením — a čo konkrétne zmeniť. Bez sankcií, s dôstojnosťou a s dátami.
+        </p>
+        <div class="sector-barriers">
+          <p class="barriers-label">Najčastejšie bariéry, ktoré odhaľujeme</p>
+          <span class="barrier-tag">Nevedomé predsudky personálu</span>
+          <span class="barrier-tag">Nedostupnosť pre vozíčkarov</span>
+          <span class="barrier-tag">Digitálne formuláre bez prístupnosti</span>
+          <span class="barrier-tag">Diskriminačný nábor</span>
+          <span class="barrier-tag">Chýbajúca asistovaná komunikácia</span>
+          <span class="barrier-tag">Nevhodný layout predajne</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <p class="col-title">Ako vám to pomôže</p>
+        <ul class="benefit-list">
+          <li class="benefit-item">
+            <span class="benefit-dot">✓</span>
+            <span class="benefit-text"><strong>Legislatívny súlad</strong><span>Zákon 351/2022 Z.z. o prístupnosti + EU Accessibility Act 2025. Mystery testing je merateľný dôkaz plnenia povinností.</span></span>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-dot">✓</span>
+            <span class="benefit-text"><strong>ESG a CSR reporting</strong><span>Výsledky testingov sú merateľné dôkazy pre ESG správy, B Corp certifikáciu a komunikáciu voči investorom.</span></span>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-dot">✓</span>
+            <span class="benefit-text"><strong>Reputačná ochrana</strong><span>Diskriminačné prípady sú medializované. Anonymné výsledky testingov dávajú priestor napraviť problém bez škandálu.</span></span>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-dot">✓</span>
+            <span class="benefit-text"><strong>Lojalita zamestnancov</strong><span>Firmy s inkluzívnou kultúrou majú vyššiu lojalitu tímu, menej fluktuácie a lepšie hodnotenia zákazníkov.</span></span>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-dot">✓</span>
+            <span class="benefit-text"><strong>Inkluzívny HR nábor</strong><span>Mystery uchádzači o zamestnanie mapujú, či je váš náborový proces férový voči ľuďom so znevýhodnením.</span></span>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <p class="col-title">Ako sa zapojiť — 4 kroky</p>
+        <ol class="steps-list">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <span class="step-text"><strong>Oslovenie a rámcová dohoda</strong><span>Podpíšete rámcovú dohodu o spolupráci. Mystery testingy v rámci projektu sú bezplatné. Anonymita vašej prevádzky je garantovaná.</span></span>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <span class="step-text"><strong>Mystery testing</strong><span>Testerská dvojica (shopper + pozorovateľ) absolvuje 1–3 testingy v reálnom prostredí. Firma nie je informovaná vopred.</span></span>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <span class="step-text"><strong>Správa a debríf</strong><span>Dostanete anonymizovanú správu s konkrétnymi odporúčaniami. Prezentácia pre HR / CSR tím. Ponuka workshopu so Živými knihami.</span></span>
+          </li>
+          <li class="step-item">
+            <span class="step-num">4</span>
+            <span class="step-text"><strong>Re-test a certifikát EDUMA</strong><span>Po 6–8 mesiacoch re-test ukáže zlepšenie. Certifikát o zapojení môžete komunikovať externe ako dôkaz zmeny.</span></span>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="cta-card">
+      <div>
+        <p class="cta-card-title">Zaujíma vás spolupráca pre váš biznis?</p>
+        <p class="cta-card-desc">Vhodné pre: retail, banky, reštaurácie, hotelové reťazce, call centrá, e-shopy, HR oddelenia, logistiku. Bezplatné v rámci projektu NFP401407D395 (01/2026–04/2028).</p>
+      </div>
+      <div class="cta-card-actions">
+        <a href="mailto:info@eduma.sk?subject=Záujem o spoluprácu – Biznis sektor" class="btn-red">Napíšte nám →</a>
+        <a href="https://www.eduma.sk" class="btn-outline" target="_blank">Viac o EDUMA</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ VEREJNÝ SEKTOR ═══════════════════════ -->
+<section class="sector-section" id="verejny">
+  <div class="container">
+    <div class="sector-header">
+      <div>
+        <div class="sector-badge"><span class="sector-badge-icon">🏛️</span> Verejný sektor</div>
+        <h2 class="sector-title">Férovosť nie je výnimkou.<br>Je to <strong>zákonná povinnosť.</strong></h2>
+        <p class="sector-desc">
+          Verejné inštitúcie sú miesta, kde každý človek uplatňuje svoje práva. Jedineční 360 vám pomôže zistiť, či vaše úrady, sociálne služby a digitálne formuláre skutočne fungujú pre každého — vrátane tých najzraniteľnejších. S dátami, nie s domienkami.
+        </p>
+        <div class="sector-barriers">
+          <p class="barriers-label">Typické bariéry vo verejnom sektore</p>
+          <span class="barrier-tag">Architektonické bariéry</span>
+          <span class="barrier-tag">Neprístupné digitálne formuláre</span>
+          <span class="barrier-tag">Závislosť od sprostredkovateľa</span>
+          <span class="barrier-tag">Absencia písomných informácií</span>
+          <span class="barrier-tag">Nevhodná komunikácia na infolinke</span>
+          <span class="barrier-tag">Dlhé čakacie doby bez asistencie</span>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <p class="col-title">Čo z toho vaša inštitúcia získa</p>
+        <ul class="benefit-list">
+          <li class="benefit-item">
+            <span class="benefit-dot">✓</span>
+            <span class="benefit-text"><strong>Plnenie zákonných povinností</strong><span>Zákon o prístupnosti 351/2022 a smernice EÚ vyžadujú prístupnosť. Naše výstupy slúžia ako dokumentácia súladu.</span></span>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-dot">✓</span>
+            <span class="benefit-text"><strong>Zníženie rizika sťažností</strong><span>Odhalíte problémy skôr, než sa stanú mediálnymi kauzami alebo podnetmi pre ombudsmana.</span></span>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-dot">✓</span>
+            <span class="benefit-text"><strong>Zvýšenie kvality služieb</strong><span>Konkrétne odporúčania pre layout priestoru, digitálne formuláre, školenie personálu a komunikačné štandardy.</span></span>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-dot">✓</span>
+            <span class="benefit-text"><strong>Príklady dobrej praxe</strong><span>Inštitúcie, ktoré sa zlepšia, budú prezentované ako vzor v regionálnych analýzach a kampaniach.</span></span>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-dot">✓</span>
+            <span class="benefit-text"><strong>Podklad pre strategické dokumenty</strong><span>Výstupy môžu byť zahrnuté do plánov rozvoja VÚC, akčných plánov inklúzie a politík samosprávy.</span></span>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <p class="col-title">Ako sa zapojiť — čo od vás potrebujeme</p>
+        <ol class="steps-list">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <span class="step-text"><strong>Kontaktujte EDUMA</strong><span>Dohodnutie spolupráce so zodpovedným pracovníkom VÚC, samosprávy alebo koordinátorom pre ZP.</span></span>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <span class="step-text"><strong>Výber prevádzok</strong><span>Spoločne vyberieme 2–5 prevádzok — úrady, sociálne oddelenia, zdravotné strediská, pošty, infolinky alebo online portály.</span></span>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <span class="step-text"><strong>Testingy a analýza</strong><span>Testerské dvojice navštívia prevádzky. Výsledky sú spracované do regionálnej analýzy s konkrétnymi odporúčaniami.</span></span>
+          </li>
+          <li class="step-item">
+            <span class="step-num">4</span>
+            <span class="step-text"><strong>Workshop a zmena</strong><span>Prezentácia výsledkov pre vedenie a zamestnancov. Event so Živou knižnicou. Sledovanie zmien a re-test po 6–8 mesiacoch.</span></span>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="cta-card">
+      <div>
+        <p class="cta-card-title">Ste VÚC, samospráva alebo verejná inštitúcia?</p>
+        <p class="cta-card-desc">Vhodné pre: úrady práce, sociálne odbory, zdravotné strediská, pošty, MHD operátori, portály verejných služieb, infolinky. Spolupracujeme s ZMOS a VÚC vo všetkých 8 krajoch.</p>
+      </div>
+      <div class="cta-card-actions">
+        <a href="mailto:info@eduma.sk?subject=Záujem o spoluprácu – Verejný sektor" class="btn-red">Napíšte nám →</a>
+        <a href="https://www.eduma.sk" class="btn-outline" target="_blank">Viac o EDUMA</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ VYSOKÉ ŠKOLY ═══════════════════════ -->
+<section class="sector-section" id="vs">
+  <div class="container">
+    <div class="sector-header">
+      <div>
+        <div class="sector-badge"><span class="sector-badge-icon">🎓</span> Vysokoškolský sektor</div>
+        <h2 class="sector-title">Prax, ktorá<br><strong>zmení váš pohľad</strong><br>navždy.</h2>
+        <p class="sector-desc">
+          Žiadna učebnica vám nedá to, čo jeden deň v teréne s mystery shopperom. Jedineční 360 ponúka VŠ študentom jedinečnú príležitosť stať sa mystery pozorovateľom — a získať skúsenosť, ktorá formuje odborníkov s empatickým pohľadom na spoločnosť.
+        </p>
+        <div class="sector-barriers">
+          <p class="barriers-label">Vhodné odbory</p>
+          <span class="barrier-tag">Sociálna práca</span>
+          <span class="barrier-tag">Psychológia</span>
+          <span class="barrier-tag">Pedagogika</span>
+          <span class="barrier-tag">Právo</span>
+          <span class="barrier-tag">Žurnalistika</span>
+          <span class="barrier-tag">Manažment & HR</span>
+          <span class="barrier-tag">Verejná správa</span>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <p class="col-title">Čo študenti a fakulty získajú</p>
+        <ul class="benefit-list">
+          <li class="benefit-item">
+            <span class="benefit-dot">✓</span>
+            <span class="benefit-text"><strong>Reálna terénna prax</strong><span>Uznateľná ako odborná prax na VŠ. Nie simulácia — skutočné situácie, skutočné emocionálne zistenia.</span></span>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-dot">✓</span>
+            <span class="benefit-text"><strong>Rozvoj empatie a kritického myslenia</strong><span>Zmena pohľadu na ľudí so znevýhodnením — od súcitu k obdivu sily a schopnosti identifikovať jemné diskriminačné vzory.</span></span>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-dot">✓</span>
+            <span class="benefit-text"><strong>Certifikát EDUMA</strong><span>Potvrdenie o absolvovaní programu mystery pozorovateľa — cenný doklad do životopisu.</span></span>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-dot">✓</span>
+            <span class="benefit-text"><strong>Výskumné príležitosti</strong><span>Záznamy z testingov môžu byť podkladom pre bakalárske, diplomové práce alebo odborné publikácie.</span></span>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-dot">✓</span>
+            <span class="benefit-text"><strong>Integrácia do curricula</strong><span>Fakulty môžu zaradiť metodiku do predmetov ako povinná alebo nepovinná odborná prax — bez nákladov navyše.</span></span>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <p class="col-title">Ako sa stať mystery pozorovateľom</p>
+        <ol class="steps-list">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <span class="step-text"><strong>Prihlásenie</strong><span>Kontaktujte EDUMA alebo požiadajte garanta praxe na vašej fakulte. Výber prebieha priebežne (07–09/2026).</span></span>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <span class="step-text"><strong>2-dňový tréning</strong><span>Naučíte sa techniky pozorovania, prácu so záznamovým hárkom, etiku interakcie a emocionálnu prípravu na testingy.</span></span>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <span class="step-text"><strong>Terénna prax</strong><span>Absolvujete mystery testingy s testerskou dvojicou v reálnych prevádzkach — obchodoch, úradoch, kultúrnych inštitúciách.</span></span>
+          </li>
+          <li class="step-item">
+            <span class="step-num">4</span>
+            <span class="step-text"><strong>Reflexia a záver</strong><span>Spoločná reflexia so skupinou a mentorom. Certifikát. Možnosť ďalšieho zapojenia v nasledujúcich semestroch.</span></span>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="cta-card">
+      <div>
+        <p class="cta-card-title">Ste študent alebo garant praxe na fakulte?</p>
+        <p class="cta-card-desc">Spolupracujeme s UK Bratislava, UMB Banská Bystrica a ďalšími fakultami. Hľadáme 72 pozorovateľov ročne. Metodiku je možné integrovať do curricula ako odborný predmet alebo prax.</p>
+      </div>
+      <div class="cta-card-actions">
+        <a href="mailto:info@eduma.sk?subject=Záujem – Mystery pozorovateľ / VŠ spolupráca" class="btn-red">Prihlás sa / Spolupracujme →</a>
+        <a href="https://www.eduma.sk" class="btn-outline" target="_blank">Viac o EDUMA</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ KULTÚRNY SEKTOR ═══════════════════════ -->
+<section class="sector-section" id="kultura">
+  <div class="container">
+    <div class="sector-header">
+      <div>
+        <div class="sector-badge"><span class="sector-badge-icon">🎭</span> Kultúrny sektor</div>
+        <h2 class="sector-title">Kultúra je pre všetkých.<br><strong>Naozaj pre všetkých?</strong></h2>
+        <p class="sector-desc">
+          Múzeá, divadlá, galérie a knižnice sú miesta, kde sa spoločnosť stretáva a reflektuje. Jedineční 360 pomáha kultúrnym inštitúciám zistiť, či sú tieto priestory skutočne prístupné každému — a ako to zmeniť bez veľkých investícií, len zmenou prístupu.
+        </p>
+        <div class="sector-barriers">
+          <p class="barriers-label">Typické bariéry v kultúrnych inštitúciách</p>
+          <span class="barrier-tag">Chýbajúce titulky a popis</span>
+          <span class="barrier-tag">Absencia indukčných slúchadiel</span>
+          <span class="barrier-tag">Nevhodné dispozície pre vozíčkarov</span>
+          <span class="barrier-tag">Svetelné a zvukové bariéry</span>
+          <span class="barrier-tag">Nekomunikatívny predaj lístkov</span>
+          <span class="barrier-tag">Chýbajúce hmatové prvky</span>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <p class="col-title">Prečo sa to oplatí vašej inštitúcii</p>
+        <ul class="benefit-list">
+          <li class="benefit-item">
+            <span class="benefit-dot">✓</span>
+            <span class="benefit-text"><strong>Rozšírené publikum = väčší dosah</strong><span>Inkluzívne inštitúcie oslovia skupiny, ktoré ste doteraz nedostali — a ich rodiny, priatelia a komunity.</span></span>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-dot">✓</span>
+            <span class="benefit-text"><strong>Verejné financovanie a granty</strong><span>Rastúci počet grantov a dotácií podmieňuje podporu preukázateľnou prístupnosťou. Naše výstupy sú dokladom.</span></span>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-dot">✓</span>
+            <span class="benefit-text"><strong>Európske normy dostupnosti</strong><span>Smernice EÚ v oblasti kultúry vyžadujú inkluzívny prístup. Mystery testing je konkrétny krok k súladu.</span></span>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-dot">✓</span>
+            <span class="benefit-text"><strong>Inšpiratívne eventy so Živými knihami</strong><span>Pre váš tím, dobrovoľníkov alebo kurátorský zbor — zážitkový workshop, ktorý mení kultúru zvnútra.</span></span>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-dot">✓</span>
+            <span class="benefit-text"><strong>Príklady dobrej praxe</strong><span>Inštitúcie, ktoré sa zlepšia, budú ocenené a prezentované v kampaniach, médiách a na záverečnej konferencii.</span></span>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <p class="col-title">Ako prebieha spolupráca s kultúrnou inštitúciou</p>
+        <ol class="steps-list">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <span class="step-text"><strong>Úvodný rozhovor</strong><span>Zistíme, kde máte pocit, že by inklúzia mohla byť lepšia — a aké sú vaše možnosti. Bez záväzkov.</span></span>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <span class="step-text"><strong>Mystery testing priestoru</strong><span>Testerská dvojica navštívi vašu galériu, divadlo alebo múzeum ako bežní návštevníci. Hodnotia prístupnosť pred, počas aj po návšteve.</span></span>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <span class="step-text"><strong>Správa a odporúčania</strong><span>Dostanete konkrétne, prioritizované kroky — od jednoducho realizovateľných zmien po dlhodobé odporúčania pre rekonštrukcie.</span></span>
+          </li>
+          <li class="step-item">
+            <span class="step-num">4</span>
+            <span class="step-text"><strong>Event so Živou knižnicou</strong><span>Zorganizujeme Živé knižnice pre váš tím — autentické príbehy ľudí so znevýhodnením, ktoré menia pohľad na prácu v kultúre.</span></span>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="cta-card">
+      <div>
+        <p class="cta-card-title">Ste múzeum, galéria, divadlo alebo knižnica?</p>
+        <p class="cta-card-desc">Spolupracujeme so Slovenskou národnou galériou, Slovenským národným divadlom a sieťou regionálnych knižníc. Zapojenie je bezplatné v rámci projektu. Hľadáme partnerov vo všetkých 8 krajoch SR.</p>
+      </div>
+      <div class="cta-card-actions">
+        <a href="mailto:info@eduma.sk?subject=Záujem o spoluprácu – Kultúrny sektor" class="btn-red">Napíšte nám →</a>
+        <a href="https://www.eduma.sk" class="btn-outline" target="_blank">Viac o EDUMA</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-col">
+      <div class="footer-brand-name">Jedineční <span>360</span></div>
+      <p>Od bariér k príležitostiam,<br>od hendikepu k sile jedinečnosti.</p>
+      <p style="margin-top: 12px;">NFP401407D395<br>01/2026 – 04/2028</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Kontakt</p>
+      <a href="mailto:info@eduma.sk">info@eduma.sk</a>
+      <a href="https://www.eduma.sk" target="_blank">www.eduma.sk</a>
+      <p>EDUMA, n.o.<br>Šášovská 6, 851 06 Bratislava</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Sektory</p>
+      <a href="#biznis">💼 Biznis sektor</a>
+      <a href="#verejny">🏛️ Verejný sektor</a>
+      <a href="#vs">🎓 Vysoké školy</a>
+      <a href="#kultura">🎭 Kultúrny sektor</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-eu">Spolufinancované Európskou úniou v rámci Programu Slovensko · PSK-MPSVR-058-2025-DV-ESF+</span>
+    <span class="footer-copy">© 2026 EDUMA, n.o. · Jedineční 360</span>
+  </div>
+</footer>
+
+<script>
+// Smooth active state for sector tabs
+const tabs = document.querySelectorAll('.sector-tab');
+const sections = ['biznis','verejny','vs','kultura'];
+
+function setActive() {
+  let current = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 160) current = id;
+  });
+  tabs.forEach(tab => {
+    tab.classList.toggle('active', tab.getAttribute('href') === '#' + current);
+  });
+}
+window.addEventListener('scroll', setActive, { passive: true });
+setActive();
+</script>
+</body>
+</html>
